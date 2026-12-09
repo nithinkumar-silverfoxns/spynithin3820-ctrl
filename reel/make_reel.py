@@ -18,8 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS = 720, 1280, 30
-DUR = 16.2
-N = int(DUR * FPS)
+DUR = 16.2                          # default length with an end card or photo
 
 # Layout (matches the reference proportions)
 BOX = (140, 415, 580, 985)          # centre media box x0, y0, x1, y1
@@ -203,22 +202,26 @@ def cover_crop(img, w, h, focus_y=0.4):
     return im.crop((x, y, x + w, y + h))
 
 
-def clip_frames(path, w, h, crop_top, crop_h):
+def clip_frames(path, w, h, crop_top, crop_h, dur):
     """Yield RGB frames from a video: crop full width from crop_top, scale to w x h."""
     vf = f"fps={FPS},crop=iw:{crop_h}:0:{crop_top},scale={w}:{h}:flags=lanczos"
-    proc = subprocess.Popen(["ffmpeg", "-v", "error", "-i", path, "-vf", vf,
+    proc = subprocess.Popen(["ffmpeg", "-v", "error", "-t", f"{dur + 0.5}", "-i", path, "-vf", vf,
                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                             stdout=subprocess.PIPE)
     size = w * h * 3
     last = None
-    while True:
-        b = proc.stdout.read(size)
-        if len(b) < size:
-            break
-        last = Image.frombytes("RGB", (w, h), b)
-        yield last
-    while True:           # hold last frame if the clip is short
-        yield last
+    try:
+        while True:
+            b = proc.stdout.read(size)
+            if len(b) < size:
+                break
+            last = Image.frombytes("RGB", (w, h), b)
+            yield last
+        while True:           # hold last frame if the clip is short
+            yield last
+    finally:                  # stop the decoder once we have enough frames
+        proc.kill()
+        proc.wait()
 
 
 def framed(img):
@@ -263,7 +266,7 @@ def ring(d, width, t):
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser()
-    ap.add_argument("--photo", required=True, help="portrait photo (used in the box and/or end card)")
+    ap.add_argument("--photo", help="portrait photo for the centre box (if no --clip) and the end card")
     ap.add_argument("--clip", help="video for the centre box; omit to show the photo there")
     ap.add_argument("--clip-crop-top", type=int, default=280)
     ap.add_argument("--clip-crop-h", type=int, default=933)
@@ -272,9 +275,24 @@ def main():
     ap.add_argument("--caption", default="me comeback pkaa")
     ap.add_argument("--name", default="NITHIN KUMAR")
     ap.add_argument("--tagline", default="SEE YOU IN 2027")
+    ap.add_argument("--end-card", action="store_true",
+                    help="finish with a name card (round photo, name, tagline)")
+    ap.add_argument("--duration", type=float,
+                    help="length in seconds (default: 16.2 with a photo; 11.9 with a clip, "
+                         "which stops before the clip's own outro)")
     ap.add_argument("--fonts", default=os.path.join(here, "fonts"))
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    if not a.clip and not a.photo:
+        ap.error("give --photo, --clip, or both")
+    if a.end_card and not a.photo:
+        ap.error("--end-card needs --photo")
+
+    dur = a.duration or (DUR if a.end_card or not a.clip else 11.9)
+    n_frames = int(dur * FPS)
+    # With an end card the main content fades out at CONTENT_END; without
+    # one it stays up and the whole frame fades to black at the very end.
+    content_end = min(CONTENT_END, dur) if a.end_card else dur
 
     F = lambda n, s: ImageFont.truetype(os.path.join(a.fonts, n), s)
     year = gradient_text(a.year, F("playfair-display-latin-900-normal.woff", 170),
@@ -284,10 +302,10 @@ def main():
     name = text_layer(a.name, F("bebas-neue-latin-400-normal.woff", 74), (255, 255, 255), shadow=(0, 0, 0))
     tag = text_layer(a.tagline, F("poppins-latin-700-normal.woff", 26), (255, 214, 120), shadow=(0, 0, 0))
 
-    photo = Image.open(a.photo).convert("RGB")
-    avatar = circle_avatar(photo, 236)
+    photo = Image.open(a.photo).convert("RGB") if a.photo else None
+    avatar = circle_avatar(photo, 236) if a.end_card else None
     if a.clip:
-        frames = clip_frames(a.clip, BW, BH, a.clip_crop_top, a.clip_crop_h)
+        frames = clip_frames(a.clip, BW, BH, a.clip_crop_top, a.clip_crop_h, dur)
         big_photo = None
     else:
         frames = None
@@ -298,7 +316,7 @@ def main():
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
     if audio:
         cmd += ["-i", audio, "-map", "0:v", "-map", "1:a?", "-c:a", "aac", "-b:a", "192k",
-                "-af", f"afade=t=out:st={DUR - 1.5}:d=1.5,apad", "-t", str(DUR)]
+                "-af", f"afade=t=out:st={dur - 1.5}:d=1.5,apad", "-t", str(dur)]
     cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
             "-movflags", "+faststart", a.out]
     enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -308,19 +326,19 @@ def main():
         fw.step(-1.0)
     fw.next_burst = fw.next_rocket = 0.0
 
-    for i in range(N):
+    for i in range(n_frames):
         t = i / FPS
         fw.step(t)
         canvas = Image.fromarray(fw.frame()).convert("RGBA")
 
-        out_k = clamp01((t - CONTENT_END) / FADE)          # 0 during content, 1 after
+        out_k = clamp01((t - content_end) / FADE)          # 0 during content, 1 after
         intro = ease_out(t / 0.7)
 
         # centre media
         if frames is not None:
             media = next(frames)
         else:
-            z = 1.0 + 0.10 * (t / CONTENT_END)              # slow Ken Burns push-in
+            z = 1.0 + 0.10 * (t / content_end)              # slow Ken Burns push-in
             sw, sh = int(BW * 1.12 / z), int(BH * 1.12 / z)
             ox = (big_photo.width - sw) // 2
             oy = int((big_photo.height - sh) * 0.3)
@@ -337,21 +355,27 @@ def main():
         paste_center(canvas, cap, W / 2, 318, alpha=clamp01((t - 0.25) / 0.5) * (1 - out_k))
 
         # end card
-        e = clamp01((t - CONTENT_END - 0.3) / 0.6)
+        e = clamp01((t - content_end - 0.3) / 0.6) if a.end_card else 0
         if e > 0:
             ee = ease_out(e)
             cy = 690
             paste_center(canvas, ring(264, 7, t), W / 2, cy, alpha=ee, scale=0.7 + 0.3 * ee)
             paste_center(canvas, avatar, W / 2, cy, alpha=ee, scale=0.7 + 0.3 * ee)
-            n = ease_out(clamp01((t - CONTENT_END - 0.6) / 0.6))
+            n = ease_out(clamp01((t - content_end - 0.6) / 0.6))
             paste_center(canvas, name, W / 2, cy + 190 + 20 * (1 - n), alpha=n)
-            g = ease_out(clamp01((t - CONTENT_END - 0.9) / 0.6))
+            g = ease_out(clamp01((t - content_end - 0.9) / 0.6))
             paste_center(canvas, tag, W / 2, cy + 250 + 20 * (1 - g), alpha=g)
 
-        enc.stdin.write(canvas.convert("RGB").tobytes())
+        frame = canvas.convert("RGB")
+        k = clamp01((dur - t) / 0.5)                        # fade to black at the end
+        if k < 1:
+            frame = Image.fromarray((np.asarray(frame, np.float32) * k).astype(np.uint8))
+        enc.stdin.write(frame.tobytes())
         if i % 60 == 0:
-            print(f"frame {i}/{N}", flush=True)
+            print(f"frame {i}/{n_frames}", flush=True)
 
+    if frames is not None:
+        frames.close()
     enc.stdin.close()
     enc.wait()
     print("wrote", a.out)
