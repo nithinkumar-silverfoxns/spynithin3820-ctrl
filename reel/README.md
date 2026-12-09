@@ -5,6 +5,9 @@ Renders a 720×1280, 16-second vertical reel with:
 - an animated fireworks background
 - a red "2027" headline and a yellow caption
 - a centre box showing a photo (slow zoom) or a video clip
+- beat sync: the box punches in, flashes and glows on each hit in the soundtrack, "2027" bumps,
+  and strong hits shake the frame and fire an extra firework (`--no-beats` turns it off;
+  `python3 beats.py song.mp4` lists the detected hits)
 - an optional end card (`--end-card`) with a round photo in a gradient ring, a name and a tagline
 
 Without an end card the reel simply fades to black at the end. In clip mode it stops at 11.9s by

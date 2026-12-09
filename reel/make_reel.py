@@ -15,7 +15,9 @@ import os
 import subprocess
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+from beats import detect_hits, pulse
 
 W, H, FPS = 720, 1280, 30
 DUR = 16.2                          # default length with an end card or photo
@@ -224,13 +226,18 @@ def clip_frames(path, w, h, crop_top, crop_h, dur):
         proc.wait()
 
 
-def framed(img):
-    """Add a thin gold border and soft shadow around the media box."""
+def framed(img, glow=0.0):
+    """Add a thin gold border and soft shadow (plus a gold glow on beats)."""
     pad = 30
     out = Image.new("RGBA", (img.width + pad * 2, img.height + pad * 2), (0, 0, 0, 0))
     sh = Image.new("RGBA", out.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).rectangle((pad, pad + 8, pad + img.width, pad + img.height + 8), fill=(0, 0, 0, 200))
     out = Image.alpha_composite(out, sh.filter(ImageFilter.GaussianBlur(12)))
+    if glow > 0.02:
+        g = Image.new("RGBA", out.size, (0, 0, 0, 0))
+        ImageDraw.Draw(g).rectangle((pad - 8, pad - 8, pad + img.width + 8, pad + img.height + 8),
+                                    fill=(255, 190, 80, int(255 * min(glow, 1))))
+        out = Image.alpha_composite(out, g.filter(ImageFilter.GaussianBlur(12)))
     out.paste(img.convert("RGB"), (pad, pad))
     ImageDraw.Draw(out).rectangle((pad - 2, pad - 2, pad + img.width + 1, pad + img.height + 1),
                                   outline=(232, 186, 92, 255), width=3)
@@ -280,6 +287,8 @@ def main():
     ap.add_argument("--duration", type=float,
                     help="length in seconds (default: 16.2 with a photo; 11.9 with a clip, "
                          "which stops before the clip's own outro)")
+    ap.add_argument("--no-beats", action="store_true",
+                    help="don't pulse the photo/clip to the music's beats")
     ap.add_argument("--fonts", default=os.path.join(here, "fonts"))
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -312,6 +321,13 @@ def main():
         big_photo = cover_crop(photo, int(BW * 1.12), int(BH * 1.12), focus_y=0.25)
 
     audio = a.audio or a.clip
+    if audio and not a.no_beats:
+        hit_t, hit_s = detect_hits(audio, dur=dur)
+        print(f"beat sync: {len(hit_t)} hits")
+    else:
+        hit_t, hit_s = np.zeros(0), np.zeros(0)
+    white = Image.new("RGB", (BW, BH), (255, 244, 225))
+    rng = np.random.default_rng(11)
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
     if audio:
@@ -329,6 +345,10 @@ def main():
     for i in range(n_frames):
         t = i / FPS
         fw.step(t)
+        b = pulse(t, hit_t, hit_s) * (1 - clamp01((t - content_end) / FADE))
+        for ht, hs in zip(hit_t, hit_s):          # strong hit -> extra firework
+            if t <= ht < t + 1 / FPS and hs > 0.8:
+                fw.burst(rng.uniform(80, W - 80), rng.uniform(120, H - 300), big=True)
         canvas = Image.fromarray(fw.frame()).convert("RGBA")
 
         out_k = clamp01((t - content_end) / FADE)          # 0 during content, 1 after
@@ -338,20 +358,22 @@ def main():
         if frames is not None:
             media = next(frames)
         else:
-            z = 1.0 + 0.10 * (t / content_end)              # slow Ken Burns push-in
+            z = 1.0 + 0.10 * (t / content_end) + 0.09 * b   # slow push-in + punch on beats
             sw, sh = int(BW * 1.12 / z), int(BH * 1.12 / z)
             ox = (big_photo.width - sw) // 2
             oy = int((big_photo.height - sh) * 0.3)
             media = big_photo.crop((ox, oy, ox + sw, oy + sh)).resize((BW, BH), Image.LANCZOS)
         if out_k < 1:
-            box = framed(media)
+            if b > 0.02:
+                media = Image.blend(media.convert("RGB"), white, 0.30 * b)   # beat flash
+            box = framed(media, glow=0.9 * b)
             paste_center(canvas, box, (BOX[0] + BOX[2]) / 2, (BOX[1] + BOX[3]) / 2,
-                         alpha=intro * (1 - out_k), scale=0.92 + 0.08 * intro)
+                         alpha=intro * (1 - out_k), scale=0.92 + 0.08 * intro + 0.08 * b)
 
         # headline + caption
         bob = math.sin(t * 2.2) * 3
         paste_center(canvas, year, W / 2, 190 + bob, alpha=intro * (1 - 0.7 * out_k),
-                     scale=1.25 - 0.25 * ease_out(t / 0.5))
+                     scale=1.25 - 0.25 * ease_out(t / 0.5) + 0.05 * b)
         paste_center(canvas, cap, W / 2, 318, alpha=clamp01((t - 0.25) / 0.5) * (1 - out_k))
 
         # end card
@@ -367,6 +389,9 @@ def main():
             paste_center(canvas, tag, W / 2, cy + 250 + 20 * (1 - g), alpha=g)
 
         frame = canvas.convert("RGB")
+        if b > 0.6:                                         # small shake on big hits
+            amp = 6 * (b - 0.6) / 0.4
+            frame = ImageChops.offset(frame, int(rng.uniform(-amp, amp)), int(rng.uniform(-amp, amp)))
         k = clamp01((dur - t) / 0.5)                        # fade to black at the end
         if k < 1:
             frame = Image.fromarray((np.asarray(frame, np.float32) * k).astype(np.uint8))
