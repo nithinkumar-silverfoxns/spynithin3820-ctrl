@@ -1,0 +1,94 @@
+[
+ {
+  "say": "Next lesson: secure your smart home. Let's level up.",
+  "level": "Start",
+  "title": "Secure your smart home",
+  "kind": "title",
+  "bubble": "Let's go!"
+ },
+ {
+  "say": "Level one. Change default passwords on smart devices. Factory passwords are widely known.",
+  "level": "Level 1",
+  "title": "Change default passwords",
+  "kind": "points",
+  "head": "Change default passwords",
+  "points": [
+   "Factory passwords are public",
+   "Set a unique password",
+   "Save it in a manager"
+  ],
+  "hi": 0,
+  "bubble": "Pause and check."
+ },
+ {
+  "say": "Level two. Keep device firmware updated, and replace gadgets that no longer get fixes.",
+  "level": "Level 2",
+  "title": "Update the firmware",
+  "kind": "points",
+  "head": "Update the firmware",
+  "points": [
+   "Check the app for updates",
+   "Enable automatic updates",
+   "Replace unsupported gadgets"
+  ],
+  "hi": 0,
+  "bubble": "Stay in control."
+ },
+ {
+  "say": "Level three. Put smart gadgets on a separate guest network, away from your laptops.",
+  "level": "Level 3",
+  "title": "Separate the network",
+  "kind": "points",
+  "head": "Separate the network",
+  "points": [
+   "Put gadgets on a guest network",
+   "Keep laptops on the main one",
+   "Limit what devices can reach"
+  ],
+  "hi": 0,
+  "bubble": "Verify first."
+ },
+ {
+  "say": "Level four. Turn off remote access and features you never use. Each one is an extra way in.",
+  "level": "Level 4",
+  "title": "Turn off what you don't use",
+  "kind": "points",
+  "head": "Turn off what you don't use",
+  "points": [
+   "Disable remote access you do not need",
+   "Close unused features",
+   "Review connected services"
+  ],
+  "hi": 1,
+  "bubble": "Look closer."
+ },
+ {
+  "say": "Level five. Review who has access to your devices, and remove anyone you no longer need.",
+  "level": "Level 5",
+  "title": "Check who has access",
+  "kind": "points",
+  "head": "Check who has access",
+  "points": [
+   "Remove old family members",
+   "Review shared accounts",
+   "Log out of devices you sold"
+  ],
+  "hi": 2,
+  "bubble": "Take your time."
+ },
+ {
+  "say": "Level up! You have finished this lesson. Share it with someone who needs it.",
+  "level": "Level up",
+  "title": "Home secured",
+  "kind": "badge",
+  "badge": "Home secured",
+  "sub": "Unique passwords, updates and a separate network.",
+  "bubble": "Well done!"
+ },
+ {
+  "say": "From SILVERFOXNS. Beyond security. Beyond limits.",
+  "level": "",
+  "title": "SILVERFOXNS",
+  "kind": "close"
+ }
+]

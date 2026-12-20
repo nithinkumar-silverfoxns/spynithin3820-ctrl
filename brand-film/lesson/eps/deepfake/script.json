@@ -1,0 +1,94 @@
+[
+ {
+  "say": "Next lesson: hear the fake voice. Let's level up.",
+  "level": "Start",
+  "title": "Hear the fake voice",
+  "kind": "title",
+  "bubble": "Let's go!"
+ },
+ {
+  "say": "Level one. Scammers can copy a voice from a short clip. A call that sounds like family may not be.",
+  "level": "Level 1",
+  "title": "Voice cloning is easy",
+  "kind": "points",
+  "head": "Voice cloning is easy",
+  "points": [
+   "Short clips can copy a voice",
+   "Calls can sound like family",
+   "Stay calm and verify"
+  ],
+  "hi": 0,
+  "bubble": "Pause and check."
+ },
+ {
+  "say": "Level two. A family emergency with a request for secrecy and money is a classic scam. Hang up and call back.",
+  "level": "Level 2",
+  "title": "Family emergency scams",
+  "kind": "points",
+  "head": "Family emergency scams",
+  "points": [
+   "Urgent money requests",
+   "Secrecy and pressure",
+   "Hang up and call them back"
+  ],
+  "hi": 2,
+  "bubble": "Stay in control."
+ },
+ {
+  "say": "Level three. Agree a family safe word, never share it online, and use it for urgent requests.",
+  "level": "Level 3",
+  "title": "Agree a safe word",
+  "kind": "points",
+  "head": "Agree a safe word",
+  "points": [
+   "Choose a word only family knows",
+   "Never share it online",
+   "Use it for urgent requests"
+  ],
+  "hi": 0,
+  "bubble": "Verify first."
+ },
+ {
+  "say": "Level four. Verify on a second channel, using a number you already know, and ask a private question.",
+  "level": "Level 4",
+  "title": "Verify on a second channel",
+  "kind": "points",
+  "head": "Verify on a second channel",
+  "points": [
+   "Call their known number",
+   "Ask a question only they know",
+   "Do not trust the first contact"
+  ],
+  "hi": 0,
+  "bubble": "Look closer."
+ },
+ {
+  "say": "Level five. Limit public voice and video clips, since they are the raw material for cloning.",
+  "level": "Level 5",
+  "title": "Limit public voice clips",
+  "kind": "points",
+  "head": "Limit public voice clips",
+  "points": [
+   "Be careful with public videos",
+   "Lock down who sees your posts",
+   "Remove old clips you no longer need"
+  ],
+  "hi": 0,
+  "bubble": "Take your time."
+ },
+ {
+  "say": "Level up! You have finished this lesson. Share it with someone who needs it.",
+  "level": "Level up",
+  "title": "Voice check",
+  "kind": "badge",
+  "badge": "Voice check",
+  "sub": "You verify, pause and use a safe word.",
+  "bubble": "Well done!"
+ },
+ {
+  "say": "From SILVERFOXNS. Beyond security. Beyond limits.",
+  "level": "",
+  "title": "SILVERFOXNS",
+  "kind": "close"
+ }
+]

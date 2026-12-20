@@ -1,0 +1,94 @@
+[
+ {
+  "say": "Next lesson: shop online safely. Let's level up.",
+  "level": "Start",
+  "title": "Shop online safely",
+  "kind": "title",
+  "bubble": "Let's go!"
+ },
+ {
+  "say": "Level one. Check the shop's address. Scam sites copy real names with one letter changed.",
+  "level": "Level 1",
+  "title": "Check the site",
+  "kind": "points",
+  "head": "Check the site",
+  "points": [
+   "Look for the correct address",
+   "Beware of tiny spelling changes",
+   "Bookmark shops you use"
+  ],
+  "hi": 1,
+  "bubble": "Pause and check."
+ },
+ {
+  "say": "Level two. Deals that are too good to be true often are. Check the seller and compare prices.",
+  "level": "Level 2",
+  "title": "Deals that are too good",
+  "kind": "points",
+  "head": "Deals that are too good",
+  "points": [
+   "Huge discounts can be fake",
+   "Check the seller's history",
+   "Compare the price elsewhere"
+  ],
+  "hi": 0,
+  "bubble": "Stay in control."
+ },
+ {
+  "say": "Level three. Pay with a card or wallet that offers protection. Avoid bank transfers to strangers.",
+  "level": "Level 3",
+  "title": "Pay safely",
+  "kind": "points",
+  "head": "Pay safely",
+  "points": [
+   "Use a card or wallet",
+   "Avoid bank transfers to sellers",
+   "Watch for unusual payment requests"
+  ],
+  "hi": 0,
+  "bubble": "Verify first."
+ },
+ {
+  "say": "Level four. Fake parcel texts ask for small fees. Track your delivery through the courier's own app.",
+  "level": "Level 4",
+  "title": "Delivery texts",
+  "kind": "points",
+  "head": "Delivery texts",
+  "points": [
+   "Fake parcel texts are common",
+   "Track through the courier's app",
+   "Do not tap links asking for fees"
+  ],
+  "hi": 2,
+  "bubble": "Look closer."
+ },
+ {
+  "say": "Level five. Check your statements and turn on alerts, so you spot a problem fast.",
+  "level": "Level 5",
+  "title": "Watch your statements",
+  "kind": "points",
+  "head": "Watch your statements",
+  "points": [
+   "Check transactions often",
+   "Set up payment alerts",
+   "Report anything unfamiliar fast"
+  ],
+  "hi": 1,
+  "bubble": "Take your time."
+ },
+ {
+  "say": "Level up! You have finished this lesson. Share it with someone who needs it.",
+  "level": "Level up",
+  "title": "Shop smart",
+  "kind": "badge",
+  "badge": "Shop smart",
+  "sub": "You check the site, the deal and the payment.",
+  "bubble": "Well done!"
+ },
+ {
+  "say": "From SILVERFOXNS. Beyond security. Beyond limits.",
+  "level": "",
+  "title": "SILVERFOXNS",
+  "kind": "close"
+ }
+]

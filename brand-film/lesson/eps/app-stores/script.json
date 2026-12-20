@@ -1,0 +1,94 @@
+[
+ {
+  "say": "Next lesson: install apps with care. Let's level up.",
+  "level": "Start",
+  "title": "Install apps with care",
+  "kind": "title",
+  "bubble": "Let's go!"
+ },
+ {
+  "say": "Level one. Fake apps copy famous names and icons. Check the developer name before you install.",
+  "level": "Level 1",
+  "title": "Fake apps",
+  "kind": "points",
+  "head": "Fake apps",
+  "points": [
+   "Look-alike names and icons",
+   "Few reviews, many stars",
+   "Check the developer name"
+  ],
+  "hi": 2,
+  "bubble": "Pause and check."
+ },
+ {
+  "say": "Level two. Ask why an app needs your contacts or messages, and say no when it does not need them.",
+  "level": "Level 2",
+  "title": "Permissions",
+  "kind": "points",
+  "head": "Permissions",
+  "points": [
+   "Ask why an app needs access",
+   "Deny contacts or messages if not needed",
+   "Revoke access you no longer want"
+  ],
+  "hi": 1,
+  "bubble": "Stay in control."
+ },
+ {
+  "say": "Level three. Install apps only from official stores. Avoid links in messages that offer a download.",
+  "level": "Level 3",
+  "title": "Official stores only",
+  "kind": "points",
+  "head": "Official stores only",
+  "points": [
+   "Use the official app store",
+   "Avoid side-loaded installers",
+   "Be wary of links in messages"
+  ],
+  "hi": 0,
+  "bubble": "Verify first."
+ },
+ {
+  "say": "Level four. Read recent reviews, and be suspicious of generic praise that repeats.",
+  "level": "Level 4",
+  "title": "Read the reviews",
+  "kind": "points",
+  "head": "Read the reviews",
+  "points": [
+   "Look at recent reviews",
+   "Watch for copy-paste praise",
+   "Check the publisher's website"
+  ],
+  "hi": 0,
+  "bubble": "Look closer."
+ },
+ {
+  "say": "Level five. Delete apps you do not use, and check subscriptions once a month.",
+  "level": "Level 5",
+  "title": "Remove what you don't use",
+  "kind": "points",
+  "head": "Remove what you don't use",
+  "points": [
+   "Uninstall unused apps",
+   "Check subscriptions and renewals",
+   "Review the app list each month"
+  ],
+  "hi": 0,
+  "bubble": "Take your time."
+ },
+ {
+  "say": "Level up! You have finished this lesson. Share it with someone who needs it.",
+  "level": "Level up",
+  "title": "App smart",
+  "kind": "badge",
+  "badge": "App smart",
+  "sub": "Official sources, careful permissions, tidy device.",
+  "bubble": "Well done!"
+ },
+ {
+  "say": "From SILVERFOXNS. Beyond security. Beyond limits.",
+  "level": "",
+  "title": "SILVERFOXNS",
+  "kind": "close"
+ }
+]

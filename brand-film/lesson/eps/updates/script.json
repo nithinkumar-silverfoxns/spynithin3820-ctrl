@@ -1,0 +1,94 @@
+[
+ {
+  "say": "Next lesson: update before it bites. Let's level up.",
+  "level": "Start",
+  "title": "Update before it bites",
+  "kind": "title",
+  "bubble": "Let's go!"
+ },
+ {
+  "say": "Level one. Updates close known security holes. Attackers use the gaps that updates fix.",
+  "level": "Level 1",
+  "title": "Updates close holes",
+  "kind": "points",
+  "head": "Updates close holes",
+  "points": [
+   "Fixes known security flaws",
+   "Phones, laptops and apps",
+   "Install them promptly"
+  ],
+  "hi": 0,
+  "bubble": "Pause and check."
+ },
+ {
+  "say": "Level two. Turn on automatic updates for your phone, your laptop and your apps.",
+  "level": "Level 2",
+  "title": "Turn on auto-update",
+  "kind": "points",
+  "head": "Turn on auto-update",
+  "points": [
+   "Phones: automatic updates on",
+   "Laptops: check the setting",
+   "Apps: allow background updates"
+  ],
+  "hi": 0,
+  "bubble": "Stay in control."
+ },
+ {
+  "say": "Level three. Some updates need a restart to take effect. Restart at least once a week.",
+  "level": "Level 3",
+  "title": "Restart regularly",
+  "kind": "points",
+  "head": "Restart regularly",
+  "points": [
+   "Some updates need a restart",
+   "Restart at least weekly",
+   "Close apps you no longer use"
+  ],
+  "hi": 0,
+  "bubble": "Verify first."
+ },
+ {
+  "say": "Level four. Devices that no longer get updates are a risk. Plan to replace them.",
+  "level": "Level 4",
+  "title": "Old devices",
+  "kind": "points",
+  "head": "Old devices",
+  "points": [
+   "Unsupported devices stop getting fixes",
+   "Plan an upgrade when support ends",
+   "Remove old accounts from them"
+  ],
+  "hi": 0,
+  "bubble": "Look closer."
+ },
+ {
+  "say": "Level five. Fake update pop-ups are common. Update only through your settings or the official store.",
+  "level": "Level 5",
+  "title": "Only official sources",
+  "kind": "points",
+  "head": "Only official sources",
+  "points": [
+   "Update through settings or the store",
+   "Ignore pop-ups that say update now",
+   "Close the page and check yourself"
+  ],
+  "hi": 1,
+  "bubble": "Take your time."
+ },
+ {
+  "say": "Level up! You have finished this lesson. Share it with someone who needs it.",
+  "level": "Level up",
+  "title": "Up to date",
+  "kind": "badge",
+  "badge": "Up to date",
+  "sub": "Updated, restarted and checked from the source.",
+  "bubble": "Well done!"
+ },
+ {
+  "say": "From SILVERFOXNS. Beyond security. Beyond limits.",
+  "level": "",
+  "title": "SILVERFOXNS",
+  "kind": "close"
+ }
+]

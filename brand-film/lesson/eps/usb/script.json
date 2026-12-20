@@ -1,0 +1,94 @@
+[
+ {
+  "say": "Next lesson: never plug in a found drive. Let's level up.",
+  "level": "Start",
+  "title": "Never plug in a found drive",
+  "kind": "title",
+  "bubble": "Let's go!"
+ },
+ {
+  "say": "Level one. A found USB drive can carry malware. Do not plug it in to see what is on it.",
+  "level": "Level 1",
+  "title": "Found USB drives",
+  "kind": "points",
+  "head": "Found USB drives",
+  "points": [
+   "Malware can install itself",
+   "Do not plug it in to see",
+   "Hand it to IT or throw it away"
+  ],
+  "hi": 2,
+  "bubble": "Pause and check."
+ },
+ {
+  "say": "Level two. Public charging ports can carry data risks. Use your own plug, or a power only adapter.",
+  "level": "Level 2",
+  "title": "Charging stations",
+  "kind": "points",
+  "head": "Charging stations",
+  "points": [
+   "Public charging ports can be risky",
+   "Use your own charger and plug",
+   "Or use a power-only adapter"
+  ],
+  "hi": 2,
+  "bubble": "Stay in control."
+ },
+ {
+  "say": "Level three. Scan any new media before opening its files, and keep your antivirus running.",
+  "level": "Level 3",
+  "title": "Scan new media",
+  "kind": "points",
+  "head": "Scan new media",
+  "points": [
+   "Scan files before you open them",
+   "Keep antivirus running",
+   "Be wary of unexpected files"
+  ],
+  "hi": 0,
+  "bubble": "Verify first."
+ },
+ {
+  "say": "Level four. Turn off auto-run, and check before a device starts doing things on its own.",
+  "level": "Level 4",
+  "title": "Disable autorun",
+  "kind": "points",
+  "head": "Disable autorun",
+  "points": [
+   "Turn off automatic running",
+   "Check what a drive wants to do",
+   "Open only files you expected"
+  ],
+  "hi": 0,
+  "bubble": "Look closer."
+ },
+ {
+  "say": "Level five. Lock your device with a PIN, and turn on disk encryption if it is offered.",
+  "level": "Level 5",
+  "title": "Lock your device",
+  "kind": "points",
+  "head": "Lock your device",
+  "points": [
+   "Use a PIN or password",
+   "Set the screen to lock quickly",
+   "Encrypt the disk if you can"
+  ],
+  "hi": 0,
+  "bubble": "Take your time."
+ },
+ {
+  "say": "Level up! You have finished this lesson. Share it with someone who needs it.",
+  "level": "Level up",
+  "title": "Device safe",
+  "kind": "badge",
+  "badge": "Device safe",
+  "sub": "You scan, check and lock before you plug in.",
+  "bubble": "Well done!"
+ },
+ {
+  "say": "From SILVERFOXNS. Beyond security. Beyond limits.",
+  "level": "",
+  "title": "SILVERFOXNS",
+  "kind": "close"
+ }
+]

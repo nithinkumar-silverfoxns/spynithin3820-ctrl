@@ -1,0 +1,94 @@
+[
+ {
+  "say": "Next lesson: scan with care. Let's level up.",
+  "level": "Start",
+  "title": "Scan with care",
+  "kind": "title",
+  "bubble": "Let's go!"
+ },
+ {
+  "say": "Level one. A QR code hides its link. Attackers paste fake stickers over real ones.",
+  "level": "Level 1",
+  "title": "QR codes hide links",
+  "kind": "points",
+  "head": "QR codes hide links",
+  "points": [
+   "You cannot read the address",
+   "Stickers can cover real codes",
+   "Check before you scan"
+  ],
+  "hi": 1,
+  "bubble": "Pause and check."
+ },
+ {
+  "say": "Level two. Preview the link before you open it, and check the real domain name.",
+  "level": "Level 2",
+  "title": "Preview the link",
+  "kind": "points",
+  "head": "Preview the link",
+  "points": [
+   "Use a camera that shows the address",
+   "Look for the real domain",
+   "Never log in right after scanning"
+  ],
+  "hi": 1,
+  "bubble": "Stay in control."
+ },
+ {
+  "say": "Level three. Fake parking and payment QR codes are common. Use the official app instead.",
+  "level": "Level 3",
+  "title": "Parking and payments",
+  "kind": "points",
+  "head": "Parking and payments",
+  "points": [
+   "Parking meters are a common trap",
+   "Use the official council app",
+   "Never type card details from a sticker"
+  ],
+  "hi": 2,
+  "bubble": "Verify first."
+ },
+ {
+  "say": "Level four. Look for stickers stuck over a real code, on menus, posters and bins.",
+  "level": "Level 4",
+  "title": "Menus and posters",
+  "kind": "points",
+  "head": "Menus and posters",
+  "points": [
+   "Some menus are swapped",
+   "Check for stickers stuck on top",
+   "Look for signs of tampering"
+  ],
+  "hi": 1,
+  "bubble": "Look closer."
+ },
+ {
+  "say": "Level five. If anything looks wrong, walk away. Type the address yourself instead.",
+  "level": "Level 5",
+  "title": "Trust, but verify",
+  "kind": "points",
+  "head": "Trust, but verify",
+  "points": [
+   "Ask staff if unsure",
+   "Type the address yourself",
+   "Walk away if the link looks wrong"
+  ],
+  "hi": 0,
+  "bubble": "Take your time."
+ },
+ {
+  "say": "Level up! You have finished this lesson. Share it with someone who needs it.",
+  "level": "Level up",
+  "title": "QR careful",
+  "kind": "badge",
+  "badge": "QR careful",
+  "sub": "You preview, verify and stop when unsure.",
+  "bubble": "Well done!"
+ },
+ {
+  "say": "From SILVERFOXNS. Beyond security. Beyond limits.",
+  "level": "",
+  "title": "SILVERFOXNS",
+  "kind": "close"
+ }
+]

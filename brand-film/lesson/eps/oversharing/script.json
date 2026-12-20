@@ -1,0 +1,94 @@
+[
+ {
+  "say": "Next lesson: share less, stay safer. Let's level up.",
+  "level": "Start",
+  "title": "Share less, stay safer",
+  "kind": "title",
+  "bubble": "Let's go!"
+ },
+ {
+  "say": "Level one. Think before you post. Birthdays, pet names and travel dates help scammers guess passwords.",
+  "level": "Level 1",
+  "title": "Think before you post",
+  "kind": "points",
+  "head": "Think before you post",
+  "points": [
+   "Birthdays and pet names",
+   "Holiday dates while away",
+   "Your school or employer"
+  ],
+  "hi": 0,
+  "bubble": "Pause and check."
+ },
+ {
+  "say": "Level two. Lock down your profiles, and review who can tag you and see your posts.",
+  "level": "Level 2",
+  "title": "Lock down profiles",
+  "kind": "points",
+  "head": "Lock down your profiles",
+  "points": [
+   "Set profiles to private",
+   "Review who can tag you",
+   "Check old posts"
+  ],
+  "hi": 0,
+  "bubble": "Stay in control."
+ },
+ {
+  "say": "Level three. Many apps ask for far more access than they need. Check their permissions.",
+  "level": "Level 3",
+  "title": "Check app permissions",
+  "kind": "points",
+  "head": "Check app permissions",
+  "points": [
+   "Location only while using",
+   "Contacts and photos only if needed",
+   "Remove apps you no longer use"
+  ],
+  "hi": 0,
+  "bubble": "Verify first."
+ },
+ {
+  "say": "Level four. Skip online quizzes that ask for your first pet or street. They can reveal security answers.",
+  "level": "Level 4",
+  "title": "Beware quizzes",
+  "kind": "points",
+  "head": "Beware quizzes",
+  "points": [
+   "Pet name and street quizzes",
+   "Often harvest security answers",
+   "Skip them, even when they look fun"
+  ],
+  "hi": 1,
+  "bubble": "Look closer."
+ },
+ {
+  "say": "Level five. Ask before you post someone else. Check photos for house numbers, tickets and badges.",
+  "level": "Level 5",
+  "title": "Ask before you tag",
+  "kind": "points",
+  "head": "Ask before you tag",
+  "points": [
+   "Ask friends before posting them",
+   "Check photos for details",
+   "Remove tags you did not want"
+  ],
+  "hi": 2,
+  "bubble": "Take your time."
+ },
+ {
+  "say": "Level up! You have finished this lesson. Share it with someone who needs it.",
+  "level": "Level up",
+  "title": "Privacy pro",
+  "kind": "badge",
+  "badge": "Privacy pro",
+  "sub": "Share on your terms, not a scammer's.",
+  "bubble": "Well done!"
+ },
+ {
+  "say": "From SILVERFOXNS. Beyond security. Beyond limits.",
+  "level": "",
+  "title": "SILVERFOXNS",
+  "kind": "close"
+ }
+]
