@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SILVERFOXNS — Spot the fake email</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{position:fixed;inset:0;margin:auto;width:min(100vw,56.25vh);height:auto;aspect-ratio:9/16}</style>
+</head><body><canvas id="c"></canvas>
+<script src="script.js"></script><script src="lesson.js"></script>
+<script>
+  const scale = parseFloat(new URLSearchParams(location.search).get('scale') || '1');
+  LESSON.init(document.getElementById('c'), scale);
+  window.LESSON_SCRIPT = window.LESSON_SCRIPT || [];
+  const logo = new Image(); logo.src = '../assets/site/silverfoxns-mark.png';
+  window.ready = (async () => {
+    await Promise.all(["600 40px 'Inter Display'", "600 96px 'Inter Display'", "400 20px 'Inter'", "600 20px 'Inter'", "400 20px 'JetBrains Mono'"].map(f => document.fonts.load(f).catch(() => {})));
+    await new Promise(r => { if (logo.complete && logo.naturalWidth) r(); else { logo.onload = r; logo.onerror = r; } });
+    if (logo.naturalWidth) LESSON.setLogo(logo);
+    return true;
+  })();
+  window.renderAt = t => { LESSON.renderFrame(t); return document.getElementById('c').toDataURL('image/jpeg', 0.95); };
+</script></body></html>
