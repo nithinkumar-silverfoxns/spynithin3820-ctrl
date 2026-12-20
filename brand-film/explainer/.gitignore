@@ -2,3 +2,4 @@ out/
 vo/
 timeline.json
 timeline.js
+*.log
