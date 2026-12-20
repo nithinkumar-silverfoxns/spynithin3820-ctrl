@@ -87,6 +87,18 @@ function sClose(t) {
   txt('www.silverfoxns.com', W / 2, 840, clamp((t - 2) / 0.8), { size: 38, align: 'center', color: '#8ea3b8', track: 2 });
   txt('YouTube: @Silverfoxns', W / 2, 900, clamp((t - 2.4) / 0.8), { size: 38, align: 'center', color: '#8ea3b8', track: 2 });
   txt('siilverfoxn@gmail.com', W / 2, 960, clamp((t - 2.8) / 0.8), { size: 38, align: 'center', color: '#8ea3b8', track: 2 }); }
+// Six subscribe reminders across the 15 minutes; each slides in, holds, and slides out.
+const SUBS = [120, 255, 390, 525, 660, 795], SUB_LEN = 8;
+function sSubscribe(T) {
+  for (const s of SUBS) {
+    const t = T - s; if (t < 0 || t > SUB_LEN) continue;
+    const a = Math.min(ss(0, 0.5, t), 1 - ss(SUB_LEN - 0.5, SUB_LEN, t));
+    const x = 80 - (1 - a) * 260, y = 780;
+    card(x, y, 820, 190, a, 30, 'rgba(124,196,255,0.6)');
+    txt('More security lessons', x + 40, y + 85, a, { size: 38, w: 600 });
+    txt('@Silverfoxns', x + 40, y + 135, a, { size: 34, color: '#9fb0c0' });
+    cx.save(); cx.globalAlpha = a; cx.fillStyle = ICE; rr(x + 590, y + 50, 200, 90, 45); cx.fill(); cx.restore();
+    txt('SUBSCRIBE', x + 690, y + 107, a, { size: 30, w: 700, align: 'center', color: '#06101a', track: 2 }); } }
 function renderFrame(T) {
   T = clamp(T, 0, TOTAL - 0.001);
   let i = TL.length - 1; for (let k = 0; k < TL.length; k++) if (T < TL[k].start + TL[k].dur) { i = k; break; }
@@ -101,6 +113,7 @@ function renderFrame(T) {
     else if (sc.kind === 'flow') sFlow(t, sc, dur);
     else if (sc.kind === 'layers') sLayers(t, sc, dur); }
   cx.globalAlpha = 0.9; cx.fillStyle = ICE; cx.fillRect(0, 1058, W * T / TOTAL, 6); cx.globalAlpha = 1;
+  sSubscribe(T);
   const f = 1 - ss(0, 0.3, Math.min(t, dur - t)); if (f > 0.001) { cx.fillStyle = `rgba(3,4,7,${f})`; cx.fillRect(0, 0, W, H); }
   cx.restore(); }
 window.EXPL = { init, setLogo, renderFrame };

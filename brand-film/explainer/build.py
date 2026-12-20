@@ -28,7 +28,7 @@ def voice():
     print('timeline ends at', round(cur, 2), 's', flush=True)
 def mux():
     tl = json.load(open(os.path.join(HERE, 'timeline.json'))); os.makedirs(OUT, exist_ok=True)
-    silent = os.path.join(OUT, 'silent.mp4'); outf = os.path.join(OUT, 'how-hacking-works-15min.mp4')
+    silent = os.path.join(OUT, 'silent.mp4'); outf = os.path.join(OUT, 'how-hacking-works-15min-subscribe.mp4')
     inputs = ['-i', silent]; fc = []; labels = []
     for i, s in enumerate(tl):
         inputs += ['-i', s['wav']]; d = int(round(s['narr'] * 1000))
