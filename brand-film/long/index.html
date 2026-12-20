@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SILVERFOXNS — Security explainers</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{position:fixed;inset:0;margin:auto;width:min(100vw,177.78vh);height:auto;aspect-ratio:16/9}</style>
+</head><body><canvas id="c"></canvas>
+<script src="spec.js"></script><script src="long.js"></script>
+<script>
+  const q = new URLSearchParams(location.search), scale = parseFloat(q.get('scale') || '1');
+  LONG.init(document.getElementById('c'), scale);
+  const logo = new Image(); logo.src = '../assets/silverfoxns-mark.svg';
+  window.ready = (async () => {
+    await Promise.all(["300 40px 'Inter Display'", "500 40px 'Inter Display'", "400 20px 'Inter'", "500 20px 'Inter'", "400 20px 'JetBrains Mono'"].map(f => document.fonts.load(f).catch(() => {})));
+    await new Promise(r => { if (logo.complete && logo.naturalWidth) r(); else { logo.onload = r; logo.onerror = r; } });
+    if (logo.naturalWidth) LONG.setLogo(logo);
+    return true;
+  })();
+  window.renderAt = (theme, t) => { LONG.renderFrame(theme, t); return document.getElementById('c').toDataURL('image/jpeg', 0.95); };
+</script></body></html>
