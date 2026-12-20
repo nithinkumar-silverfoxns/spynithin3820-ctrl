@@ -1,88 +1,88 @@
 window.LESSON_SCRIPT = [
  {
-  "say": "Next lesson: hang up on fake calls. Let's level up.",
+  "say": "Next lesson: download without the trap. Let's level up.",
   "level": "Start",
-  "title": "Hang up on fake calls",
+  "title": "Download without the trap",
   "kind": "title",
   "bubble": "Let's go!"
  },
  {
-  "say": "Level one. A caller claims to be your bank. Hang up, then call the number on your card.",
+  "say": "Level one. Fake installers bundle malware with the program you want. Download only from the official site.",
   "level": "Level 1",
-  "title": "Unexpected calls",
+  "title": "Fake downloads",
   "kind": "points",
-  "head": "Unexpected calls",
+  "head": "Fake downloads",
   "points": [
-   "Caller claims to be your bank",
-   "Urgent request for a code",
-   "Hang up and call back yourself"
+   "Fake installers bundle malware",
+   "Official site only",
+   "Check the file name and size"
   ],
-  "hi": 2,
+  "hi": 0,
   "bubble": "Pause and check."
  },
  {
-  "say": "Level two. Never share a one-time code. Real staff never ask you to read one out.",
+  "say": "Level two. Browser extensions can read everything you view. Install only what you need, and review them often.",
   "level": "Level 2",
-  "title": "Never share codes",
+  "title": "Browser extensions",
   "kind": "points",
-  "head": "Never share codes",
+  "head": "Browser extensions",
   "points": [
-   "Codes are for you only",
-   "No real bank will ask for one",
-   "Stop the call if asked"
+   "Extensions can read your pages",
+   "Install only what you need",
+   "Review them every few months"
   ],
-  "hi": 1,
+  "hi": 0,
   "bubble": "Stay in control."
  },
  {
-  "say": "Level three. Caller ID can be faked. Even a familiar name on screen is not proof.",
+  "say": "Level three. Cracked software often hides malware that steals passwords. The saving is not worth it.",
   "level": "Level 3",
-  "title": "Caller ID can lie",
+  "title": "Pirated software",
   "kind": "points",
-  "head": "Caller ID can lie",
+  "head": "Pirated software",
   "points": [
-   "Numbers can be spoofed",
-   "Your bank's name may appear",
-   "Verify through the official app"
+   "Cracked software often carries malware",
+   "It can steal passwords",
+   "The saving is not worth the risk"
   ],
-  "hi": 0,
+  "hi": 1,
   "bubble": "Verify first."
  },
  {
-  "say": "Level four. Threats and demands for gift cards are a clue. Pause, then take your time.",
+  "say": "Level four. Scan downloads before you open them, and be wary of macros in documents you did not expect.",
   "level": "Level 4",
-  "title": "Pressure is a clue",
+  "title": "Scan before you open",
   "kind": "points",
-  "head": "Pressure is a clue",
+  "head": "Scan before you open",
   "points": [
-   "Threats of arrest or closure",
-   "Demands for gift cards",
-   "Calm down and take your time"
+   "Scan downloads with your antivirus",
+   "Open only expected file types",
+   "Be wary of macros in documents"
   ],
-  "hi": 1,
+  "hi": 2,
   "bubble": "Look closer."
  },
  {
-  "say": "Level five. Block the number, report the scam, and warn the people you love.",
+  "say": "Level five. Keep your browser updated, and turn on the built-in safe browsing warnings.",
   "level": "Level 5",
-  "title": "Report and block",
+  "title": "Keep your browser safe",
   "kind": "points",
-  "head": "Report and block",
+  "head": "Keep your browser safe",
   "points": [
-   "Block the number",
-   "Report the scam to your provider",
-   "Warn family members"
+   "Keep the browser updated",
+   "Use a separate profile for risky sites",
+   "Turn on safe browsing warnings"
   ],
-  "hi": 1,
+  "hi": 0,
   "bubble": "Take your time."
  },
  {
   "say": "Level up! You have finished this lesson. Share it with someone who needs it.",
   "level": "Level up",
-  "title": "Call-savvy",
+  "title": "Download smart",
   "kind": "badge",
-  "badge": "Call-savvy",
-  "sub": "You pause, verify and hang up.",
+  "badge": "Download smart",
+  "sub": "Official sources, scanned files and a tidy browser.",
   "bubble": "Well done!"
  },
  {
