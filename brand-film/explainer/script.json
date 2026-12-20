@@ -1,0 +1,192 @@
+[
+ {
+  "kind": "title",
+  "title": "How Hacking Works",
+  "sub": "A fifteen-minute guide to how attacks happen, and how to stop them.",
+  "say": "Welcome to How Hacking Works. In the next fifteen minutes we will walk through how attackers think, the common routes they take, and what you can do to close each door. No prior knowledge is needed. By the end, you will recognise the warning signs and know the simple habits that protect you, your family and your business."
+ },
+ {
+  "kind": "callout",
+  "title": "What hacking really is",
+  "head": "Finding a weakness and using it",
+  "items": [
+   "Using it without permission is a crime",
+   "Reporting it so it gets fixed is a service",
+   "The techniques overlap, so defenders must understand them"
+  ],
+  "say": "Hacking means finding a weakness in a system and using it in a way its owners did not intend. The weakness might be in software, in a setting nobody changed, in a business process, or in a person. Security researchers find weaknesses so they can be fixed. Criminals use them to steal money, data or access. The difference is permission and intent, not knowledge. That overlap is why understanding attacks helps everyone. Think of a locksmith who knows how locks fail, so they can fit better ones. In this video we cover the common routes real attacks take, the warning signs they leave, and the simple habits that block them. We will not give step by step instructions for breaking into anything. The goal is awareness, so you can recognise an attack before it succeeds."
+ },
+ {
+  "kind": "flow",
+  "title": "The attacker's route",
+  "head": "Most attacks follow a path",
+  "items": [
+   "Research",
+   "Entry",
+   "Foothold",
+   "Goal"
+  ],
+  "captions": [
+   "Public information gathered",
+   "The first way in",
+   "Making sure they can stay",
+   "Money, data or control"
+  ],
+  "say": "Most real attacks follow a rough path with four stages. First comes research, where the attacker learns about the target from public sources. Then comes entry, the first point where they get in, often through a person or an outdated system. Next is foothold, where they make sure they can stay, for example by surviving a restart. Finally comes the goal, which might be money, stolen data, or control for later use. Each stage gives defenders a chance to stop the attack. A phishing email blocked at entry means the rest of the path never starts. Two-step verification blocks many attempts at the foothold stage. Good backups limit the damage when the goal is ransom. You do not need to be perfect at every stage. You need to make each stage harder, so attackers move on to an easier target."
+ },
+ {
+  "kind": "bullets",
+  "title": "Step one: research",
+  "head": "What attackers can learn for free",
+  "items": [
+   "Job titles and org charts",
+   "Public posts and holiday photos",
+   "Old data from past breaches",
+   "Website technology and staff emails"
+  ],
+  "say": "Research is the quiet stage, and it costs attackers almost nothing. Much of the information they need is already public. A company website may list its staff, suppliers and software. Job adverts reveal which systems a business runs. Social media shows who works where, who is on holiday, and sometimes family and pet names, which people often reuse in passwords. Past data breaches add another layer, because leaked email addresses and old passwords circulate for years. Attackers combine these sources to build a profile. That profile makes their messages more convincing. A phishing email that quotes your real manager and your real project is far more believable than a generic one. The defence is less oversharing and more awareness. Ask whether a post would help a stranger. Use different passwords for different sites. And check whether your email has appeared in known breaches."
+ },
+ {
+  "kind": "bullets",
+  "title": "Step two: people",
+  "head": "Why people are the easiest way in",
+  "items": [
+   "Urgency pushes us to act",
+   "Authority makes us comply",
+   "Familiarity lowers our guard",
+   "Curiosity makes us click"
+  ],
+  "say": "Social engineering means manipulating people into doing something that helps an attacker. It is the oldest trick, and it still works because it targets how we think rather than how our software is built. Phishing is the most common form. A message looks like it comes from a bank, a delivery company or a colleague, and asks you to log in or open a file. It relies on a few reliable levers. Urgency says act now, before the account closes. Authority says do not question this message. Familiarity uses a real logo or project, so it seems normal. Curiosity offers a document or a prize. None of these levers attack a computer directly. They work on a person in a hurry. The defence is a habit. Pause when a message creates pressure. Check the sender's address, not just the name. Go to the official site yourself. And verify any request involving money through a channel you already trust."
+ },
+ {
+  "kind": "callout",
+  "title": "Passwords",
+  "head": "Reused passwords are the weak link",
+  "items": [
+   "One breach can spread to many accounts",
+   "Automated tools try old logins everywhere",
+   "Unique, long passwords stop this",
+   "Two-step verification adds a second lock"
+  ],
+  "say": "Passwords are still the front door to most accounts, and they are often the weakest part. When one site is breached, its list of emails and passwords can end up online. Attackers then run automated tools that try those same pairs on banking, email and shopping sites. This is called credential stuffing. It works because people reuse passwords. It is simply a test of old keys in new locks. The rule that matters most is uniqueness. Each important account should have its own long password. A passphrase of several random words is easier to remember and harder to guess than a short complex string. A password manager creates and stores unique passwords, so you only remember one master password. Then turn on two-step verification wherever it is offered. Even if an attacker has your password, they still need the second factor."
+ },
+ {
+  "kind": "flow",
+  "title": "How malware gets in",
+  "head": "Malware follows a route too",
+  "items": [
+   "Delivery",
+   "Execution",
+   "Persistence",
+   "Action"
+  ],
+  "captions": [
+   "Attachment or fake download",
+   "The victim runs it",
+   "Survives a restart",
+   "Steals or takes control"
+  ],
+  "say": "Malware is software written to cause harm. It includes viruses, spyware, trojans and keyloggers. Before it can do anything, it must arrive. The most common route is an attachment or link that leads to a file the victim opens. Another is a fake download, where a popular program is bundled with extra software. Pirated software, cracked games and unknown free tools are frequent carriers. Infected USB drives and browser extensions also deliver malware. Once the file runs, the malware often survives a restart, so it keeps working. Then comes the action. Some malware records what you type, including passwords. Some steals files or saved logins. Some opens a hidden channel for remote control. The defence is layered. Download only from official sources. Keep protection switched on and up to date. Be wary of unexpected attachments, even from people you know. If you suspect an infection, disconnect the device and get help before cleaning it yourself."
+ },
+ {
+  "kind": "callout",
+  "title": "Unpatched software",
+  "head": "Known flaws, known fixes",
+  "items": [
+   "Software contains mistakes",
+   "Vendors publish fixes in updates",
+   "Attackers look for systems without them",
+   "Updating closes the door"
+  ],
+  "say": "Every large piece of software contains mistakes. Some can be exploited, which means they let someone do something the designers did not intend. When a vendor finds such a flaw, it usually releases a fix and often describes the problem publicly. That description also tells attackers where the weakness was. Systems that have not been updated remain open, and automated tools can scan large numbers of them quickly. Many major incidents affected organisations that had received a patch but had not installed it. The time between a fix being published and a system being updated is the danger period. The solution is straightforward. Turn on automatic updates for your system, browser and important apps. Restart devices regularly, because some updates need a restart. Replace devices that no longer receive fixes. And be careful with fake update pop-ups. Real updates come only through system settings or official stores."
+ },
+ {
+  "kind": "flow",
+  "title": "Public Wi-Fi",
+  "head": "Who else is on the path?",
+  "items": [
+   "Your device",
+   "Local network",
+   "Website"
+  ],
+  "captions": [
+   "You join a network",
+   "Someone may be in between",
+   "The real server, or a fake one"
+  ],
+  "say": "Now consider the network between you and the services you use. On an open or poorly secured network, someone in between might be able to see or alter traffic. This is called a man in the middle attack. A fake hotspot with a convincing name can place an attacker on that path. Modern websites use encryption, shown by the padlock in the address bar. Encryption makes content unreadable to anyone in between. But it does not protect you from every trick. Attackers may send you to a fake site that imitates the real one, or show a fake certificate warning. Never accept a certificate warning on a network you do not trust. Avoid banking or work logins on public networks. Use mobile data for important tasks. A reputable VPN encrypts your traffic. Turn off automatic connection to open networks. And remember that the padlock means the connection is encrypted, not that the site is genuine."
+ },
+ {
+  "kind": "flow",
+  "title": "Ransomware",
+  "head": "Locked files, demanded money",
+  "items": [
+   "Infection",
+   "Encryption",
+   "Demand",
+   "Recovery"
+  ],
+  "captions": [
+   "Gets in through a gap",
+   "Locks files and spreads",
+   "A note demands payment",
+   "Restore from backups"
+  ],
+  "say": "Ransomware locks your files by encrypting them, then demands payment for the key. It often arrives through phishing emails or unpatched systems. Once inside, it may spread to other devices and shared drives, so one click can affect an entire office. Attackers often steal copies of sensitive data first, then threaten to publish them. Paying does not guarantee your files come back, and it encourages further attacks. So the best defence is backups. Follow the 3-2-1 rule: three copies of important data, on two kinds of storage, with one copy off site or disconnected. Ransomware can encrypt anything connected to your machine, so a disconnected copy is your safety net. Test restores regularly by opening real files from them. Limit access to shared drives. If you are hit, disconnect affected devices immediately, report the incident, and seek professional help. Do not rush into payment."
+ },
+ {
+  "kind": "bullets",
+  "title": "Limit the damage",
+  "head": "After the first foothold",
+  "items": [
+   "Attackers look for higher privileges",
+   "They move sideways to other systems",
+   "Limited access slows them down",
+   "Monitoring spots unusual behaviour"
+  ],
+  "say": "Suppose an attacker already has a foothold on one device or account. Their next goal is more access. Many households and organisations give everyone full control by default, which makes life easy for attackers. With full control, one compromised account can read files and reach other devices. Attackers then move sideways, from system to system, looking for what they want. The principle that counters this is least privilege. Each account should have only the access it needs. Keep administrator rights rare and separate from everyday accounts. Divide networks into segments, so a problem in one area does not reach the others. For businesses, monitoring matters: unusual logins at odd hours, large data transfers, or unexpected new accounts are signals worth checking. For individuals, do not browse with your main administrator account, and remove old accounts and unused devices from shared services."
+ },
+ {
+  "kind": "layers",
+  "title": "Defence in layers",
+  "head": "No single control is enough",
+  "items": [
+   "People",
+   "Network",
+   "Devices",
+   "Accounts",
+   "Data"
+  ],
+  "say": "No single control stops every attack. That is why security professionals talk about defence in depth, meaning several layers, so if one fails, another still protects you. Picture rings around the things you value most. The outer ring is people, often the most important. Awareness and verification protect every layer beneath. Next is the network, with trusted connections, a firewall and a separate network for smart gadgets. Then your devices, kept updated, locked, and running protection. Around your data sit your accounts, protected by unique passwords and two-step verification. At the centre is your data, protected by backups and encryption. Layers work together. Phishing might get through the people layer, but strong accounts stop stolen passwords from being used. A tested backup turns ransomware from a disaster into a nuisance. None of this needs expert knowledge, only consistent habits. Pick the one change that protects your most important account this week."
+ },
+ {
+  "kind": "bullets",
+  "title": "Careers and ethics",
+  "head": "Learning security the right way",
+  "items": [
+   "Ethical hackers test with permission",
+   "Penetration testers report and help fix",
+   "Bug bounty programmes reward responsible disclosure",
+   "Always work within written scope"
+  ],
+  "say": "If security interests you, there is a respectable path. Ethical hackers, often called penetration testers, are hired to find weaknesses before criminals do. They work with written permission, within a defined scope, and report what they find so the owner can fix it. Many organisations run bug bounty programmes, rewarding researchers who report flaws responsibly. The key rule is permission. Testing a system you have not been authorised to test is illegal in most places, even with good intentions. Learn in safe environments, such as practice platforms, capture the flag competitions and home labs you build yourself. Certifications can help you prove skills, but curiosity and clear writing matter just as much. Defensive roles in monitoring, incident response and awareness training are in high demand. Whatever your path, learn how systems behave, practise responsibly, and respect the people whose data you touch."
+ },
+ {
+  "kind": "bullets",
+  "title": "Your checklist",
+  "head": "Five habits that block most attacks",
+  "items": [
+   "Unique, long passwords, kept in a manager",
+   "Two-step verification wherever it is offered",
+   "Updates installed automatically",
+   "Backups tested and kept offline",
+   "Pause and verify urgent requests"
+  ],
+  "say": "Let's pull everything together into five habits. First, use unique, long passwords stored in a password manager. Second, turn on two-step verification wherever it is offered, preferably with app codes or security keys. Third, keep devices and software updated, with automatic updates switched on. Fourth, back up your important data using the 3-2-1 rule, keep one copy offline, and test your restores. Fifth, pause before acting on any urgent request, and verify it through a channel you trust. Five habits will not make you invulnerable, but they block most everyday attacks and make you a much harder target than most people. Start with one today, and add the next this week."
+ },
+ {
+  "kind": "close",
+  "title": "SILVERFOXNS",
+  "say": "Thank you for watching How Hacking Works. Share it with someone who needs it. From SILVERFOXNS. Beyond security. Beyond limits."
+ }
+]

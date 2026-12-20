@@ -1,0 +1,40 @@
+scene 0 18.5 s
+scene 1 47.5 s
+scene 2 49.2 s
+scene 3 55.0 s
+scene 4 56.6 s
+scene 5 50.4 s
+scene 6 61.9 s
+scene 7 57.6 s
+scene 8 54.8 s
+scene 9 58.1 s
+scene 10 58.2 s
+scene 11 60.0 s
+scene 12 58.5 s
+scene 13 44.9 s
+scene 14 8.5 s
+narration total 739.8 s; pad per scene 9.48 s
+timeline ends at 900.0 s
+worker 1 frame 6750 13:49:44
+worker 0 frame 0 13:49:44
+worker 2 frame 13500 13:49:44
+worker 3 frame 20250 13:49:44
+worker 2 frame 15300 13:51:37
+worker 3 frame 22050 13:51:39
+worker 0 frame 1800 13:51:40
+worker 1 frame 8550 13:51:42
+worker 2 frame 17100 13:53:22
+worker 0 frame 3600 13:53:26
+worker 3 frame 23850 13:53:29
+worker 1 frame 10350 13:53:29
+worker 2 frame 18900 13:55:19
+worker 1 frame 12150 13:55:22
+worker 0 frame 5400 13:55:24
+worker 3 frame 25650 13:55:34
+segment done 1
+segment done 2
+segment done 0
+segment done 3
+silent.mp4 done
+wrote /home/user/spynithin3820-ctrl/brand-film/explainer/out/how-hacking-works-15min.mp4
+PIPELINE DONE

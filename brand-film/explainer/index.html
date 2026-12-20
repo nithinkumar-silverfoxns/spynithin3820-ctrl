@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Hacking Works</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{position:fixed;inset:0;margin:auto;width:min(100vw,177.78vh);height:auto;aspect-ratio:16/9}</style>
+</head><body><canvas id="c"></canvas>
+<script src="timeline.js"></script><script src="explainer.js"></script>
+<script>
+  const scale = parseFloat(new URLSearchParams(location.search).get('scale') || '1');
+  EXPL.init(document.getElementById('c'), scale);
+  const logo = new Image(); logo.src = '../assets/site/silverfoxns-mark.png';
+  window.ready = (async () => {
+    await Promise.all(["600 40px 'Inter Display'", "600 120px 'Inter Display'", "400 20px 'Inter'", "600 20px 'Inter'"].map(f => document.fonts.load(f).catch(() => {})));
+    await new Promise(r => { if (logo.complete && logo.naturalWidth) r(); else { logo.onload = r; logo.onerror = r; } });
+    if (logo.naturalWidth) EXPL.setLogo(logo);
+    return true;
+  })();
+  window.renderAt = t => { EXPL.renderFrame(t); return document.getElementById('c').toDataURL('image/jpeg', 0.92); };
+</script></body></html>
