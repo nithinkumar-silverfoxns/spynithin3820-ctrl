@@ -96,8 +96,18 @@ function sTwoStep(t) {
   cx.moveTo(540, 1080); cx.lineTo(680, 1130); cx.lineTo(680, 1220); cx.lineTo(540, 1300); cx.lineTo(400, 1220); cx.lineTo(400, 1130); cx.closePath(); cx.stroke(); cx.restore();
   txt('Password alone is not enough', 540, 1400, win(t, 4.4, SC), { size: 44, align: 'center', w: 600 });
 }
+function sPoints(t, sc) {
+  const a = win(t, 0.3, SC, 0.5, 0.5); card(90, 520, 900, 900, a);
+  txt(sc.head || '', 140, 630, a, { size: 52, w: 600 });
+  (sc.points || []).forEach((p, i) => {
+    const pa = win(t, 0.8 + i * 0.6, SC, 0.4, 0.4), y = 740 + i * 170, hi = i === sc.hi && t > 3.0;
+    if (hi) card(130, y - 60, 820, 120, pa, 24, 'rgba(124,196,255,0.7)');
+    cx.save(); cx.globalAlpha = pa; cx.fillStyle = hi ? ICE : '#4a5868'; cx.beginPath(); cx.arc(170, y, 14, 0, 7); cx.fill(); cx.restore();
+    txt(p, 210, y + 14, pa, { size: 40, color: hi ? ICE : '#e6edf3', w: hi ? 600 : 500 });
+  });
+}
 function lerpN(a, b, t) { return a + (b - a) * t; }
-function sBadge(t) {
+function sBadge(t, sc) {
   const k = eo(t / 1.5); cx.save(); cx.globalAlpha = clamp(t / 0.5);
   const g = cx.createRadialGradient(540, 860, 40, 540, 860, 380); g.addColorStop(0, 'rgba(124,196,255,0.4)'); g.addColorStop(1, 'rgba(124,196,255,0)');
   cx.fillStyle = g; cx.fillRect(0, 300, W, 1200);
@@ -105,8 +115,8 @@ function sBadge(t) {
   for (let i = 0; i < 12; i++) { const r = i % 2 ? 210 : 240, an = i / 12 * Math.PI * 2; cx.lineTo(Math.cos(an) * r, Math.sin(an) * r); } cx.closePath(); cx.fill();
   cx.fillStyle = '#0c1118'; cx.font = `700 110px ${FD}`; cx.textAlign = 'center'; cx.fillText('6/6', 0, 30);
   cx.restore();
-  txt('Phishing spotter', 540, 1260, clamp((t - 0.8) / 0.6), { size: 70, font: FD, w: 600, align: 'center', color: GOLD });
-  txt('You checked, paused and verified.', 540, 1340, clamp((t - 1.4) / 0.6), { size: 40, align: 'center', color: '#9fb0c0' });
+  txt(sc.badge || 'Phishing spotter', 540, 1260, clamp((t - 0.8) / 0.6), { size: 70, font: FD, w: 600, align: 'center', color: GOLD });
+  txt(sc.sub || 'You checked, paused and verified.', 540, 1340, clamp((t - 1.4) / 0.6), { size: 40, align: 'center', color: '#9fb0c0' });
 }
 function sClose(t) {
   const a = 1 - ss(SC - 0.4, SC, t);
@@ -116,7 +126,7 @@ function sClose(t) {
   txt('www.silverfoxns.com', W / 2, 1250, clamp((t - 2.6) / 0.8) * a, { size: 32, align: 'center', color: '#8ea3b8', track: 2 });
   txt('siilverfoxn@gmail.com', W / 2, 1310, clamp((t - 3.1) / 0.8) * a, { size: 32, align: 'center', color: '#8ea3b8', track: 2 });
 }
-const KIND = { title: sTitle, sender: sSender, urgent: sUrgent, hover: sHover, direct: sDirect, twostep: sTwoStep, badge: sBadge, close: sClose };
+const KIND = { points: sPoints, title: sTitle, sender: sSender, urgent: sUrgent, hover: sHover, direct: sDirect, twostep: sTwoStep, badge: sBadge, close: sClose };
 const LINES = ['Can you spot a fake email?', 'Check the sender.', 'Urgency is a red flag.', 'Hover before you click.', 'Go direct.', 'Turn on two-step.', 'You are a phishing spotter!', ''];
 const SPEC = window.LESSON_SCRIPT || [];
 function renderFrame(T) {
@@ -126,7 +136,7 @@ function renderFrame(T) {
   bg(T);
   if (sc.kind !== 'close') header(sc, t);
   const f = KIND[sc.kind]; if (f) f(t, sc, 1);
-  if (sc.kind !== 'close' && sc.kind !== 'title') guide(t, LINES[idx], win(t, 0.2, SC, 0.5, 0.5));
+  if (sc.kind !== 'close' && sc.kind !== 'title') guide(t, sc.bubble || LINES[idx], win(t, 0.2, SC, 0.5, 0.5));
   if (sc.kind === 'title') guide(t, 'Let’s go!', win(t, 0.6, SC, 0.5, 0.5));
   if (sc.kind === 'close') { /* closing card carries the brand */ }
   const edge = Math.min(t, SC - t), fade = 1 - ss(0, 0.35, edge); if (fade > 0.001) { cx.fillStyle = `rgba(3,4,7,${fade})`; cx.fillRect(0, 0, W, H); }

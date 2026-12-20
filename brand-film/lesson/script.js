@@ -1,11 +1,11 @@
 window.LESSON_SCRIPT = [
- {"say": "Can you spot a fake email? Let's level up in one minute.", "level": "Start", "title": "Can you spot a fake email?", "kind": "title"},
- {"say": "Level one. Check the sender. Look-alike domains swap letters, like paypa one, instead of paypal.", "level": "Level 1", "title": "Check the sender", "kind": "sender"},
- {"say": "Level two. Urgency is a red flag. Scammers rush you, so you stop thinking.", "level": "Level 2", "title": "Urgency is a red flag", "kind": "urgent"},
- {"say": "Level three. Hover over a link to see where it really goes, before you click.", "level": "Level 3", "title": "Hover before you click", "kind": "hover"},
- {"say": "Level four. If in doubt, close the email and type the official address yourself.", "level": "Level 4", "title": "Go direct", "kind": "direct"},
- {"say": "Level five. Turn on two-step verification, so a stolen password is not enough.", "level": "Level 5", "title": "Turn on two-step", "kind": "twostep"},
- {"say": "Level up! You are now a phishing spotter. Share this with someone who needs it.", "level": "Level up", "title": "Phishing spotter", "kind": "badge"},
+ {"say": "Three more lessons. Let's make backups that save you.", "level": "Start", "title": "Backups that save you", "kind": "title", "bubble": "Let's go!"},
+ {"say": "Level one. Keep three copies of important data, on two kinds of device, with one copy stored away from home.", "level": "Level 1", "title": "The 3-2-1 rule", "kind": "points", "head": "The 3-2-1 rule", "points": ["Three copies of your data", "Two different devices", "One copy off site"], "hi": 0, "bubble": "Three, two, one."},
+ {"say": "Level two. Ransomware can encrypt connected backups too. Keep one copy disconnected.", "level": "Level 2", "title": "Keep one offline", "kind": "points", "head": "Keep one offline", "points": ["Ransomware reaches connected drives", "Store one copy disconnected", "Update it on a schedule"], "hi": 0, "bubble": "Disconnect one."},
+ {"say": "Level three. A backup you have never restored is only a guess. Test a restore every month.", "level": "Level 3", "title": "Test your restore", "kind": "points", "head": "Test your restore", "points": ["An untested backup is a guess", "Open a file from it each month", "Check it really works"], "hi": 0, "bubble": "Test it monthly."},
+ {"say": "Level four. Automate your backups, so they happen without you having to remember.", "level": "Level 4", "title": "Automate it", "kind": "points", "head": "Automate it", "points": ["Schedule regular backups", "Enable file history or cloud sync", "Check the last run date"], "hi": 1, "bubble": "Set and forget."},
+ {"say": "Level five. Protect the backup itself with its own password and two-step verification.", "level": "Level 5", "title": "Protect the backup", "kind": "points", "head": "Protect the backup", "points": ["Use a separate password", "Turn on two-step for the account", "Limit who can delete files"], "hi": 0, "bubble": "Guard the backup."},
+ {"say": "Level up! You are backup ready. Share this with someone who has never restored a file.", "level": "Level up", "title": "Backup ready", "kind": "badge", "badge": "Backup ready", "sub": "Three copies, one offline, tested every month.", "bubble": "You're ready!"},
  {"say": "From SILVERFOXNS. Beyond security. Beyond limits.", "level": "", "title": "SILVERFOXNS", "kind": "close"}
 ]
 ;

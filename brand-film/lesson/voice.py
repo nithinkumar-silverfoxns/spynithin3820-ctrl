@@ -1,8 +1,9 @@
 import json, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
-VOICE = os.environ.get('VOICE', os.path.join(HERE, 'voices', 'en_US-ryan-high.onnx'))
-out = os.path.join(HERE, 'vo'); os.makedirs(out, exist_ok=True)
-for i, sc in enumerate(json.load(open(os.path.join(HERE, 'script.json')))):
+VOICE = os.environ.get('VOICE', os.path.join(HERE, 'voices', 'en_GB-jenny_dioco-medium.onnx'))
+SCRIPT = os.environ.get('SCRIPT', os.path.join(HERE, 'script.json'))
+out = os.environ.get('OUTDIR', os.path.join(HERE, 'vo')); os.makedirs(out, exist_ok=True)
+for i, sc in enumerate(json.load(open(SCRIPT))):
     raw = os.path.join(out, f'{i}-raw.wav'); wav = os.path.join(out, f'{i}.wav')
     subprocess.run(['python3', '-m', 'piper', '-m', VOICE, '-f', raw, '--length-scale', '1.1', '--sentence-silence', '0.3'],
                    input=sc['say'].encode(), check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
